@@ -1,4 +1,4 @@
-// Central de Utilidades - script.js (Entrega 1)
+// Central de Utilidades - script.js (Entrega 2)
 // Projeto Integrador - Programação Web I
 
 /* ===================== FUNÇÕES GERAIS ===================== */
@@ -161,31 +161,79 @@ function simuladorInvestimentos() {
 
 /* ===================== 4. DIVISOR DE DESPESAS ===================== */
 
+// cada despesa é um objeto com descrição e valor
+function criarDespesa(descricao, valor) {
+  return { descricao: descricao, valor: valor };
+}
+
+// percorre o array somando o valor de cada despesa
+function calcularTotal(lista) {
+  let total = 0;
+
+  for (let i = 0; i < lista.length; i++) {
+    total = total + lista[i].valor;
+  }
+
+  return total;
+}
+
 function dividirDespesas(total, pessoas) {
   return total / pessoas;
 }
 
-function divisorDespesas() {
-  let total = 0;
-  let valor;
+// monta o texto com cada despesa cadastrada
+function montarDetalhamento(lista) {
+  let texto = "";
 
-  // pede as despesas até o usuário digitar 0
+  for (let i = 0; i < lista.length; i++) {
+    texto = texto + "- " + lista[i].descricao + ": " + formatarMoeda(lista[i].valor) + "\n";
+  }
+
+  return texto;
+}
+
+// pede as despesas ao usuário e devolve o array
+function cadastrarDespesas() {
+  const despesas = [];
+  let outra = "s";
+
   do {
-    valor = pedirNumero("Informe o valor da despesa (digite 0 para encerrar):");
+    const descricao = prompt("Informe a descrição da despesa (ex.: Almoço):");
 
-    if (valor === null) {
-      valor = 0; // cancelar também encerra
-    } else if (isNaN(valor) || valor < 0) {
-      alert("Valor inválido. Informe um número maior que zero (ou 0 para encerrar).");
+    if (descricao === null) {
+      outra = "n"; // cancelar encerra o cadastro
+    } else if (descricao.trim() === "") {
+      alert("A descrição não pode ficar vazia.");
     } else {
-      total = total + valor;
-    }
-  } while (valor !== 0);
+      const valor = pedirNumero("Informe o valor da despesa \"" + descricao.trim() + "\" (R$):");
 
-  if (total === 0) {
+      if (valor === null) {
+        outra = "n";
+      } else if (isNaN(valor) || valor <= 0) {
+        alert("Valor inválido. Informe um número maior que zero.");
+      } else {
+        despesas.push(criarDespesa(descricao.trim(), valor));
+
+        const resposta = prompt("Despesa adicionada! Deseja informar outra? (s/n)");
+        if (resposta === null || resposta.trim().toLowerCase() !== "s") {
+          outra = "n";
+        }
+      }
+    }
+  } while (outra === "s");
+
+  return despesas;
+}
+
+function divisorDespesas() {
+  const despesas = cadastrarDespesas();
+
+  if (despesas.length === 0) {
     alert("Nenhuma despesa foi informada.");
     return;
   }
+
+  const total = calcularTotal(despesas);
 
   const pessoas = pedirNumero("Informe a quantidade de pessoas que vão dividir:");
   if (pessoas === null) {
@@ -202,7 +250,9 @@ function divisorDespesas() {
     "DIVISOR DE DESPESAS\n\n" +
     "Total das despesas: " + formatarMoeda(total) + "\n" +
     "Quantidade de pessoas: " + pessoas + "\n" +
-    "Valor por pessoa: " + formatarMoeda(porPessoa)
+    "Valor por pessoa: " + formatarMoeda(porPessoa) + "\n\n" +
+    "Despesas cadastradas:\n" +
+    montarDetalhamento(despesas)
   );
 }
 
