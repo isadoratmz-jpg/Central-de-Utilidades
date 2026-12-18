@@ -4,30 +4,192 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Central de Utilidades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="topo">
-    <h1>Central de Utilidades</h1>
+    <a href="#" class="logo" data-tela="inicio">Central de Utilidades</a>
+    <span class="lema">As contas do dia a dia em um só lugar</span>
   </header>
 
-  <main>
-    <p class="descricao">
-      Ferramentas simples e práticas para resolver situações do dia a dia:
-      calcular descontos, dividir compras em parcelas, simular investimentos
-      e dividir despesas entre amigos.
-    </p>
+  <div class="layout">
 
-    <ul class="lista">
-      <li>Calculadora de descontos</li>
-      <li>Calculadora de parcelas</li>
-      <li>Simulador de investimentos</li>
-      <li>Divisor de despesas</li>
-    </ul>
+    <aside class="menu">
+      <nav aria-label="Menu principal">
+        <a href="#" class="menu-link ativo" data-tela="inicio">Início</a>
 
-    <button onclick="iniciar()">Abrir a Central de Utilidades</button>
-  </main>
+        <p class="menu-titulo">Ferramentas</p>
+        <a href="#" class="menu-link" data-tela="descontos">Descontos</a>
+        <a href="#" class="menu-link" data-tela="parcelas">Parcelas</a>
+        <a href="#" class="menu-link" data-tela="investimentos">Investimentos</a>
+        <a href="#" class="menu-link" data-tela="despesas">Despesas</a>
+
+        <a href="#" class="menu-link separado" data-tela="sobre">Sobre</a>
+      </nav>
+    </aside>
+
+    <main>
+
+      <!-- INÍCIO -->
+      <section id="tela-inicio" class="tela">
+        <h1>Faça as contas sem complicação</h1>
+        <p class="intro">Quatro ferramentas para decidir uma compra, planejar um investimento ou dividir a conta com os amigos.</p>
+
+        <ul class="lista-ferramentas">
+          <li>
+            <div>
+              <h2>Calculadora de descontos</h2>
+              <p>Veja quanto você economiza e o preço final de um produto.</p>
+            </div>
+            <button class="botao" data-tela="descontos">Abrir</button>
+          </li>
+          <li>
+            <div>
+              <h2>Calculadora de parcelas</h2>
+              <p>Descubra o valor de cada parcela de uma compra sem juros.</p>
+            </div>
+            <button class="botao" data-tela="parcelas">Abrir</button>
+          </li>
+          <li>
+            <div>
+              <h2>Simulador de investimentos</h2>
+              <p>Acompanhe o crescimento do seu dinheiro mês a mês.</p>
+            </div>
+            <button class="botao" data-tela="investimentos">Abrir</button>
+          </li>
+          <li>
+            <div>
+              <h2>Divisor de despesas</h2>
+              <p>Some os gastos de um grupo e veja quanto cada um paga.</p>
+            </div>
+            <button class="botao" data-tela="despesas">Abrir</button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- DESCONTOS -->
+      <section id="tela-descontos" class="tela" hidden>
+        <h1>Calculadora de descontos</h1>
+        <p class="intro">Informe o preço e o desconto para ver quanto você economiza.</p>
+        <div class="ferramenta">
+          <form id="form-desconto" class="ficha" novalidate>
+            <label for="preco">Preço original (R$)</label>
+            <input type="text" id="preco" inputmode="decimal" placeholder="Ex.: 200,00">
+
+            <label for="desconto">Desconto (%)</label>
+            <input type="text" id="desconto" inputmode="decimal" placeholder="Ex.: 15">
+
+            <button type="submit" class="botao grande">Calcular desconto</button>
+          </form>
+          <div class="comprovante" id="resultado-desconto" aria-live="polite">
+            <p class="vazio">O resultado aparece aqui depois do cálculo.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PARCELAS -->
+      <section id="tela-parcelas" class="tela" hidden>
+        <h1>Calculadora de parcelas</h1>
+        <p class="intro">Divida o valor da compra em parcelas iguais, sem juros.</p>
+        <div class="ferramenta">
+          <form id="form-parcelas" class="ficha" novalidate>
+            <label for="total">Valor total da compra (R$)</label>
+            <input type="text" id="total" inputmode="decimal" placeholder="Ex.: 1200,00">
+
+            <label for="qtd-parcelas">Quantidade de parcelas</label>
+            <input type="text" id="qtd-parcelas" inputmode="numeric" placeholder="Ex.: 6">
+
+            <button type="submit" class="botao grande">Calcular parcelas</button>
+          </form>
+          <div class="comprovante" id="resultado-parcelas" aria-live="polite">
+            <p class="vazio">O resultado aparece aqui depois do cálculo.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- INVESTIMENTOS -->
+      <section id="tela-investimentos" class="tela" hidden>
+        <h1>Simulador de investimentos</h1>
+        <p class="intro">Veja como o saldo evolui com o rendimento e os aportes mensais.</p>
+        <div class="ferramenta">
+          <form id="form-investimento" class="ficha" novalidate>
+            <div class="duas-colunas">
+              <div>
+                <label for="inicial">Investimento inicial (R$)</label>
+                <input type="text" id="inicial" inputmode="decimal" placeholder="Ex.: 1000,00">
+              </div>
+              <div>
+                <label for="aporte">Aporte mensal (R$)</label>
+                <input type="text" id="aporte" inputmode="decimal" placeholder="Ex.: 200,00">
+              </div>
+              <div>
+                <label for="taxa">Rendimento mensal (%)</label>
+                <input type="text" id="taxa" inputmode="decimal" placeholder="Ex.: 1">
+              </div>
+              <div>
+                <label for="meses">Período (meses)</label>
+                <input type="text" id="meses" inputmode="numeric" placeholder="Ex.: 12">
+              </div>
+            </div>
+
+            <button type="submit" class="botao grande">Simular investimento</button>
+          </form>
+          <div class="comprovante" id="resultado-investimento" aria-live="polite">
+            <p class="vazio">O resultado aparece aqui depois da simulação.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DESPESAS -->
+      <section id="tela-despesas" class="tela" hidden>
+        <h1>Divisor de despesas</h1>
+        <p class="intro">Adicione os gastos do grupo e informe quantas pessoas vão dividir.</p>
+        <div class="ferramenta">
+          <div class="ficha">
+            <form id="form-despesa" novalidate>
+              <label for="descricao">Descrição da despesa</label>
+              <input type="text" id="descricao" placeholder="Ex.: Almoço">
+
+              <label for="valor-despesa">Valor (R$)</label>
+              <div class="linha-adicionar">
+                <input type="text" id="valor-despesa" inputmode="decimal" placeholder="Ex.: 80,00">
+                <button type="submit" class="botao">Adicionar</button>
+              </div>
+              <p class="erro-campo" id="erro-despesa"></p>
+            </form>
+
+            <h2 class="subtitulo">Despesas incluídas</h2>
+            <ul id="lista-despesas" class="lista-despesas"></ul>
+
+            <form id="form-divisao" novalidate>
+              <label for="pessoas">Quantidade de pessoas</label>
+              <input type="text" id="pessoas" inputmode="numeric" placeholder="Ex.: 4">
+
+              <button type="submit" class="botao grande">Dividir despesas</button>
+            </form>
+          </div>
+          <div class="comprovante" id="resultado-despesas" aria-live="polite">
+            <p class="vazio">Adicione pelo menos uma despesa para ver o resultado.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOBRE -->
+      <section id="tela-sobre" class="tela" hidden>
+        <h1>Sobre o projeto</h1>
+        <div class="texto-sobre">
+          <p>A Central de Utilidades é o projeto integrador da disciplina de Programação Web I, do curso Técnico em Informática para Internet do IF Sudeste MG, Campus Barbacena.</p>
+          <p>Ela reúne quatro ferramentas feitas com HTML, CSS e JavaScript puro: calculadora de descontos, calculadora de parcelas, simulador de investimentos e divisor de despesas.</p>
+          <p>Desenvolvido por Isadora da Silva Tomaz.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
 
   <footer class="rodape">
     <p>© 2026 – Central de Utilidades</p>
